@@ -1,5 +1,5 @@
 ##################################################
-# HelloID-Conn-Prov-Target-RAET-Beaufort-IAM-API-Contact-Details-Delete
+# HelloID-Conn-Prov-Target-Youforce-IAM-API-Contact-Details-Delete
 # PowerShell V2
 ##################################################
 
@@ -12,7 +12,7 @@ switch ($($actionContext.Configuration.isDebug)) {
     $false { $VerbosePreference = 'SilentlyContinue' }
 }
 
-# Used to connect to RAET IAM API endpoints
+# Used to connect to Youforce IAM API endpoints
 $Script:AuthenticationUri = "https://connect.visma.com/connect/token"
 $Script:BaseUri = "https://api.youforce.com"
 
@@ -35,7 +35,7 @@ function Resolve-HTTPError {
         }
 
         if ($ErrorObject.Exception.GetType().FullName -eq 'Microsoft.PowerShell.Commands.HttpResponseException') {
-            # $httpErrorObj.ErrorMessage = $ErrorObject.ErrorDetails.Message # Does not show the correct error message for the Raet IAM API calls
+            # $httpErrorObj.ErrorMessage = $ErrorObject.ErrorDetails.Message # Does not show the correct error message for the Youforce IAM API calls
             $httpErrorObj.ErrorMessage = $ErrorObject.Exception.Message
 
         }
@@ -81,7 +81,7 @@ function Get-ErrorMessage {
     }
 }
 
-function New-RaetSession {
+function New-YouforceSession {
     [CmdletBinding()]
     param (
         [Alias("Param1")] 
@@ -185,15 +185,15 @@ try {
 
     $accessTokenValid = Confirm-AccessTokenIsValid
     if ($true -ne $accessTokenValid) {
-        $splatRaetSession = @{
+        $splatYouforceSession = @{
             ClientId     = $actionContext.Configuration.clientId
             ClientSecret = $actionContext.Configuration.clientSecret
             TenantId     = $actionContext.Configuration.tenantId
         }
-        New-RaetSession @splatRaetSession
+        New-YouforceSession @splatYouforceSession
     }
 
-    Write-Verbose "Verifying if a Raet Beaufort employee account for [$($personContext.Person.DisplayName)] exists"
+    Write-Verbose "Verifying if a Youforce employee account for [$($personContext.Person.DisplayName)] exists"
 
     $splatWebRequest = @{
         Uri             = "$($Script:BaseUri)/iam/v1.0/persons/$($actionContext.References.Account)"
@@ -210,7 +210,7 @@ try {
         $errorMessage = Get-ErrorMessage -ErrorObject $ex
         Write-Verbose "Error at Line '$($ex.InvocationInfo.ScriptLineNumber)': $($ex.InvocationInfo.Line). Error: $($($errorMessage.VerboseErrorMessage))"
         if ($_.Exception.Response.StatusCode -eq 404) {
-            write-verbose "No employee found in Raet Beaufort with personCode [$($actionContext.References.Account)]. Possibly already deleted."
+            write-verbose "No employee found in Youforce with personCode [$($actionContext.References.Account)]. Possibly already deleted."
             $correlatedAccount = $null
         }
         else {
@@ -281,7 +281,7 @@ try {
     # Process
     switch ($updateAction) {
         'Update' {
-            Write-Verbose "Updating Raet Beaufort employee account with accountReference: [$($actionContext.References.Account)]"
+            Write-Verbose "Updating Youforce employee account with accountReference: [$($actionContext.References.Account)]"
 
             # Create custom object with old and new values (for logging)
             $accountChangedPropertiesObject = [PSCustomObject]@{
@@ -331,7 +331,7 @@ try {
         }
 
         'NoChanges' {
-            Write-Verbose "No changes to Raet Beaufort employee account with accountReference: [$($actionContext.References.Account)]"
+            Write-Verbose "No changes to Youforce employee account with accountReference: [$($actionContext.References.Account)]"
 
             $outputContext.Data.personCode = $correlatedAccount.personCode
             $outputContext.Success = $true
@@ -346,7 +346,7 @@ try {
         'NotFound' {
             $outputContext.Success = $true
             $outputContext.AuditLogs.Add([PSCustomObject]@{
-                    Message = "Raet Beaufort employee account [$($actionContext.References.Account)] for: [$($personContext.Person.DisplayName)] could not be found, possibly indicating that it could be deleted, or the account is not correlated"
+                    Message = "Youforce employee account [$($actionContext.References.Account)] for: [$($personContext.Person.DisplayName)] could not be found, possibly indicating that it could be deleted, or the account is not correlated"
                     IsError = $false
                 })
             break
@@ -359,7 +359,7 @@ catch {
     $errorMessage = Get-ErrorMessage -ErrorObject $ex
 
     Write-Verbose "Error at Line '$($ex.InvocationInfo.ScriptLineNumber)': $($ex.InvocationInfo.Line). Error: $($($errorMessage.VerboseErrorMessage))"
-    $auditMessage = "Could not update Raet Beaufort employee updateOnUpdate account. Error Message: $($errorMessage.AuditErrorMessage)"
+    $auditMessage = "Could not update Youforce employee updateOnUpdate account. Error Message: $($errorMessage.AuditErrorMessage)"
     $outputContext.AuditLogs.Add([PSCustomObject]@{
             Message = $auditMessage
             IsError = $true
