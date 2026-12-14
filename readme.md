@@ -1,5 +1,5 @@
 
-# HelloID-Conn-Prov-Target-RAET-Beaufort-IAM-API-Contact-Details
+# HelloID-Conn-Prov-Target-Youforce-IAM-API-Contact-Details
 
 > [!IMPORTANT]
 > This repository contains the connector and configuration code only. The implementer is responsible to acquire the connection details such as username, password, certificate, etc. You might even need to sign a contract or agreement with the supplier before implementing this connector. Please contact the client's application manager to coordinate the connector requirements.
@@ -8,14 +8,14 @@
 > The latest version of this connector requires **new api credentials**. To get these, please follow the [Visma documentation](https://community.visma.com/t5/Kennisbank-Youforce-API/Visma-Developer-portal-een-account-aanmaken-applicatie/ta-p/527059) on how to register the App and grant access to client data. 
 
 <p align="center">
-  <img src="https://github.com/Tools4everBV/HelloID-Conn-Prov-Target-Raet-Beaufort-IAM-API-Contact-Details/blob/main/Logo.png?raw=true">
+  <img src="https://github.com/Tools4everBV/HelloID-Conn-Prov-Target-Youforce-IAM-API-Contact-Details/blob/main/Logo.png?raw=true">
 </p>
 
 ## Requirements
 
 ## Table of contents
 
-- [HelloID-Conn-Prov-Target-RAET-Beaufort-IAM-API-Contact-Details](#helloid-conn-prov-target-raet-beaufort-iam-api-contact-details)
+- [HelloID-Conn-Prov-Target-Youforce-IAM-API-Contact-Details](#helloid-conn-prov-target-youforce-iam-api-contact-details)
   - [Requirements](#requirements)
   - [Table of contents](#table-of-contents)
   - [Prerequisites](#prerequisites)
@@ -37,21 +37,21 @@
 - [ ] _HelloID_ Provisioning agent (cloud or on-prem).
 - [ ] _HelloID_ environment.
 - [ ] Authorized Visma Developers account in order to request and receive the API credentials in the [Visma Developer portal](https://oauth.developers.visma.com). Please follow the [Visma documentation on how to register the App and grant access to client data](https://community.visma.com/t5/Kennisbank-Youforce-API/Visma-Developer-portal-een-account-aanmaken-applicatie/ta-p/527059).
-- [ ] ClientID, ClientSecret and tenantID to authenticate with the IAM API of Raet Beaufort. Please follow the [Visma documentation on how to register the App and grant access to client data](https://community.visma.com/t5/Kennisbank-Youforce-API/Visma-Developer-portal-een-account-aanmaken-applicatie/ta-p/527059).
+- [ ] ClientID, ClientSecret and tenantID to authenticate with the IAM API of Youforce. Please follow the [Visma documentation on how to register the App and grant access to client data](https://community.visma.com/t5/Kennisbank-Youforce-API/Visma-Developer-portal-een-account-aanmaken-applicatie/ta-p/527059).
 - [ ] Dependent account data in HelloID.
   - Please make your provisioned system dependent on this Users Target Connector and make sure that the values needed to be written back are stored on the account data (e.g UserPrincipalName).
-- [ ] Configured Beaufort to automatically process import.
-  - The mutations are submitted to Beaufort through the API using the fixed process code IDA. In order for the mutations to be processed automatically, a few checkboxes need to be ticked by the client. The application administrator can do this from the configuration import process screen. The green checkboxes must be ticked for process code IDA. <img src="https://github.com/Tools4everBV/HelloID-Conn-Prov-Target-Raet-Beaufort-IAM-API-Contact-Details/blob/main/Required%20config.png?raw=true">
+- [ ] Configured Youforce to automatically process import.
+  - The mutations are submitted to Youforce through the API using the fixed process code IDA. In order for the mutations to be processed automatically, a few checkboxes need to be ticked by the client. The application administrator can do this from the configuration import process screen. The green checkboxes must be ticked for process code IDA. <img src="https://github.com/Tools4everBV/HelloID-Conn-Prov-Target-Youforce-IAM-API-Contact-Details/blob/main/Required%20config.png?raw=true">
 
 ### Remarks
 
 - Currently, only the 'Business Email Address' and 'Business Phone Number' fields can be updated, no other fields are (currently) supported.
-    > When the value in Raet Beaufort equals the value in HelloID, the action will be skipped (no update will take place).
+    > When the value in Youforce equals the value in HelloID, the action will be skipped (no update will take place).
 - The endpoint operates asynchronously. The data is first stored and internally verified before being submitted to BO4. To track the processing in the API, a ticketId is returned. The ticket ID must be used to check the status of the API call. Within the API, various checks are performed. For example, it checks that the email address matches the format aaaa@bbbb.xxx. It also checks that the phone number does not contain alphanumeric values. However, it does support phone numbers like "035-1234567".
 
 ## Introduction
 
-_HelloID-Conn-Prov-Target-RAET-Beaufort-IAM-API-Contact-Details_ is a _target_ connector. _RAET-Beaufort_ provides a set of REST API's that allow you to programmatically interact with its data. The HelloID connector uses the API endpoints listed in the table below.
+_HelloID-Conn-Prov-Target-Youforce-IAM-API-Contact-Details_ is a _target_ connector. _Youforce_ provides a set of REST API's that allow you to programmatically interact with its data. The HelloID connector uses the API endpoints listed in the table below.
 
 | Endpoint                      | Description                                                                                          |
 | ----------------------------- | ---------------------------------------------------------------------------------------------------- |
@@ -74,7 +74,7 @@ The following lifecycle actions are available:
 URL of the icon used for the HelloID Provisioning target system.
 
 ```
-https://raw.githubusercontent.com/Tools4everBV/HelloID-Conn-Prov-Target-Raet-Beaufort-IAM-API-Contact-Details/refs/heads/main/Icon.png
+https://raw.githubusercontent.com/Tools4everBV/HelloID-Conn-Prov-Target-Youforce-IAM-API-Contact-Details/refs/heads/main/Icon.png
 ```
 
 ### App within Visma
@@ -87,13 +87,13 @@ Before the connector can be used to retrieve and update employee information, th
 - Youforce-IAM:Get_Basic
 - Youforce-IAM:Write_Basic
 
-> Note: When using any of the other Raet IAM API connectors, additional scopes are required.
->   - For [HelloID-Conn-Prov-Source-Raet-Beaufort-IAM-API](https://github.com/Tools4everBV/HelloID-Conn-Prov-Source-Raet-Beaufort-IAM-API), used to import the HR data from Beaufort into HelloID Provisioning, the following scopes are required:
+> Note: When using any of the other Youforce IAM API connectors, additional scopes are required.
+>   - For [HelloID-Conn-Prov-Source-Youforce-IAM-API](https://github.com/Tools4everBV/HelloID-Conn-Prov-Source-Youforce-IAM-API), used to import the HR data from Youforce into HelloID Provisioning, the following scopes are required:
 >     - Youforce-IAM:Get_Basic
 >     - Youforce-Extensions:files:Get_Basic
->   - For [HelloID-Conn-Prov-Target-Raet-Beaufort-IAM-API-Identity](https://github.com/Tools4everBV/HelloID-Conn-Prov-Target-Raet-Beaufort-IAM-API-Identity), used to write back the identity field, which is used for SSO, in Youforce, the following scopes are required:
+>   - For [HelloID-Conn-Prov-Target-Youforce-IAM-API-Identity](https://github.com/Tools4everBV/HelloID-Conn-Prov-Target-Youforce-IAM-API-Identity), used to write back the identity field, which is used for SSO, in Youforce, the following scopes are required:
 >     - Youforce-IAM:Update_Identity
->   - For [HelloID-Conn-Prov-Target-Raet-DPIA100-FileAPI](https://github.com/Tools4everBV/HelloID-Conn-Prov-Target-Raet-DPIA100-FileAPI), used to write back the data to Beaufort, e.g. the business email address, the following scopes are required:
+>   - For [HelloID-Conn-Prov-Target-Youforce-FileAPI-DPIA100](https://github.com/Tools4everBV/HelloID-Conn-Prov-Target-Youforce-FileAPI-DPIA100), used to write back the data to Youforce, e.g. the business email address, the following scopes are required:
 >     - youforce-fileapi:files:list
 >     - youforce-fileapi:files:upload
 
@@ -101,7 +101,7 @@ Before the connector can be used to retrieve and update employee information, th
 
 #### Correlation configuration
 
-The correlation configuration is used to specify which properties will be used to match an existing account within _RAET-Beaufort-IAM-API-Contact-Details_ to a person in _HelloID_.
+The correlation configuration is used to specify which properties will be used to match an existing account within _Youforce-IAM-API-Contact-Details_ to a person in _HelloID_.
 
 To properly setup the correlation:
 
@@ -133,8 +133,8 @@ The following settings are required to connect to the API.
 | ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------- |
 | Client ID                | The Client ID to connect with the IAM API (created when registering the App in in the Visma Developer portal).                                                   | Yes       |
 | Client Secret            | The Client Secret to connect with the IAM API (created when registering the App in in the Visma Developer portal).                                               | Yes       |
-| Tenant ID                | The Tenant ID to specify to which Raet tenant to connect with the IAM API (available in the Visma Developer portal after the invitation code has been accepted). | Yes       |
-| Only update on correlate | When enabled, the Raet Beaufort employee will only be updated when the account is correlated                                                                     |           |
+| Tenant ID                | The Tenant ID to specify to which Youforce tenant to connect with the IAM API (available in the Visma Developer portal after the invitation code has been accepted). | Yes       |
+| Only update on correlate | When enabled, the Youforce employee will only be updated when the account is correlated                                                                     |           |
 
 ## Getting help
 
